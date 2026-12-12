@@ -1,1 +1,48 @@
 # Cell-Counter-ONNX
+
+Projekt z przedmiotu **Analiza i Przetwarzanie Obrazów (AiPO)**, kategoria D (regresja z obrazu).
+Model liczy komórki na syntetycznych obrazach mikroskopowych ze zbioru **BBBC005**.
+Pipeline: transfer learning (ResNet18, PyTorch) → eksport do ONNX → kwantyzacja INT8 → API w Dockerze.
+
+Autor: Piotr Smoła, grupa Lab 2
+
+## Zbiór danych
+
+- **BBBC005 v1** z Broad Bioimage Benchmark Collection: https://bbbc.broadinstitute.org/BBBC005
+- 19 200 obrazów 696×520 w skali szarości, licencja CC0
+- Target: liczba komórek na obrazie (od 1 do 100), zapisana w nazwie pliku
+- Dane nie są przechowywane w repozytorium. Pobiera je skrypt (poniżej).
+
+## Szybki start
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # macOS / Linux
+pip install -r requirements.txt
+
+python src/data/download.py   # pobiera i rozpakowuje dane do data/raw/
+python src/data/split.py      # tworzy podział train/val/test w data/splits.csv
+```
+
+PyTorch (potrzebny tylko do treningu) instaluje się osobno według instrukcji z https://pytorch.org,
+w wariancie pasującym do sprzętu: CUDA 12.8 dla kart RTX 50xx, zwykła paczka dla CPU i Apple M.
+
+## Struktura
+
+```
+src/data/     pobieranie danych i podział
+notebooks/    EDA i eksperymenty
+models/       wagi modeli (PyTorch, ONNX)
+reports/      raport, prezentacje
+tests/        testy pytest
+```
+
+## Status
+
+- [x] Wybór zbioru i deklaracja
+- [x] Pobieranie danych i podział ze stałym ziarnem
+- [ ] EDA
+- [ ] Baseline i transfer learning (Checkpoint 1, 07.01.2027)
+- [ ] ONNX, INT8, benchmark (Checkpoint 2, 14.01.2027)
+- [ ] API, Docker, testy (21.01.2027)
