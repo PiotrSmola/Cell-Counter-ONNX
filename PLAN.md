@@ -28,22 +28,22 @@ Proponowana kolejność, każdy punkt to osobny commit lub kilka.
 1. **EDA** (`notebooks/01_eda.ipynb`)
    - [x] uruchomić notebook lokalnie i zapisać go z wynikami
    - [ ] przeczytać wnioski, poprawić własnymi słowami
-   - [ ] potwierdzić zakres danych (decyzja nr 3 w `DECISIONS.md`)
+   - [x] potwierdzić zakres danych (decyzja nr 3 w `DECISIONS.md`)
 2. **Preprocessing** (`src/preprocessing.py`)
-   - [ ] jedna funkcja `preprocess(image) -> np.ndarray` napisana w NumPy/Pillow, bez PyTorcha
-   - [ ] ta sama funkcja używana w treningu i później w API, żeby test zgodności preprocessingu był formalnością
-   - [ ] decyzje: rozdzielczość wejścia, powielenie kanału szarości do 3 kanałów, normalizacja
+   - [x] jedna funkcja `preprocess(image) -> np.ndarray` napisana w NumPy/Pillow, bez PyTorcha
+   - [x] ta sama funkcja używana w treningu i później w API, żeby test zgodności preprocessingu był formalnością
+   - [x] decyzje: rozdzielczość wejścia, powielenie kanału szarości do 3 kanałów, normalizacja
 3. **Dataset i baseline'y** (`src/dataset.py`, `src/baseline.py`)
-   - [ ] `Dataset` czytający `data/splits.csv`
-   - [ ] baseline 1: średnia z train
-   - [ ] baseline 2: regresja liniowa na średniej jasności (patrz EDA, punkt 10)
+   - [x] `Dataset` czytający `data/splits.csv`
+   - [x] baseline 1: średnia z train
+   - [x] baseline 2: regresja liniowa na średniej jasności (patrz EDA, punkt 10)
 4. **Trening** (`src/train.py`)
-   - [ ] ResNet18 z jednym wyjściem, normalizacja targetu (parametry zapisane do pliku JSON)
-   - [ ] strategia A: zamrożony backbone + nowa warstwa końcowa
-   - [ ] strategia B: fine-tuning ostatnich bloków lub całości
-   - [ ] automatyczny wybór urządzenia (cuda / mps / cpu), stałe ziarno
-   - [ ] log każdego uruchomienia do `experiments/runs.csv`, także nieudanych
-   - [ ] krzywe uczenia zapisane do `reports/figures/`
+   - [x] ResNet18 z jednym wyjściem, target dzielony przez 100
+   - [x] strategia A: zamrożony backbone + nowa warstwa końcowa
+   - [x] strategia B: fine-tuning ostatnich bloków lub całości
+   - [x] automatyczny wybór urządzenia (cuda / mps / cpu), stałe ziarno
+   - [x] log każdego uruchomienia do `experiments/runs.csv`, także nieudanych
+   - [x] krzywe uczenia zapisane do `reports/figures/`
 5. **Ewaluacja** (`src/evaluate.py`)
    - [ ] MAE i RMSE na teście w liczbie komórek, osobno dla każdego poziomu rozmycia
    - [ ] hiperparametry dobierane tylko na val, test uruchamiany raz na końcu

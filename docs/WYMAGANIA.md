@@ -20,9 +20,9 @@ Kolumna „Gdzie” wskazuje planowane miejsce w repozytorium. Statusy aktualizo
 | 1 | Podział train/val/test ze stałym ziarnem | `src/data/split.py` | zrobione |
 | 1 | Test nieużywany do doboru hiperparametrów | `src/train.py`, `src/evaluate.py` | do zrobienia |
 | 1 | EDA: rozkład targetu, przykłady, niezbalansowanie, duplikaty, wycieki | `notebooks/01_eda.ipynb` | zrobione |
-| 2 | Dwie strategie: zamrożony backbone + nowa warstwa vs fine-tuning | `src/train.py` | do zrobienia |
-| 2 | Baseline bez uczenia głębokiego | `src/baseline.py` | do zrobienia |
-| 2 | Krzywe uczenia i metryka kategorii na teście (MAE, RMSE) | `reports/figures/`, `reports/checkpoint1.md` | do zrobienia |
+| 2 | Dwie strategie: zamrożony backbone + nowa warstwa vs fine-tuning | `src/train.py` | zrobione |
+| 2 | Baseline bez uczenia głębokiego | `src/baseline.py` | zrobione |
+| 2 | Krzywe uczenia i metryka kategorii na teście (MAE, RMSE) | `reports/figures/`, `reports/checkpoint1.md` | krzywe zrobione, test do zrobienia |
 | 3 | `torch.onnx.export` z dynamicznym batchem; opset i typ eksportera w raporcie | `src/export_onnx.py` | do zrobienia |
 | 3 | `onnx.checker`, zrzut z Netron (wejście i wyjście) | `reports/figures/` | do zrobienia |
 | 4 | Zgodność PyTorch i ONNX Runtime na całym teście: max i średnia różnica, `assert_allclose(rtol=1e-3, atol=1e-5)`, odsetek zgodnych predykcji | `src/check_onnx.py`, `tests/` | do zrobienia |
@@ -47,8 +47,8 @@ Kolumna „Gdzie” wskazuje planowane miejsce w repozytorium. Statusy aktualizo
 
 | Wymóg | Gdzie | Status |
 | --- | --- | --- |
-| `DECISIONS.md`: min. 8 wpisów (data, decyzja, alternatywy, uzasadnienie, odnośnik do eksperymentu) | `DECISIONS.md` | 4 z 8 |
-| Log eksperymentów: CSV lub MLflow, wszystkie uruchomienia, także nieudane | `experiments/runs.csv` | do zrobienia |
+| `DECISIONS.md`: min. 8 wpisów (data, decyzja, alternatywy, uzasadnienie, odnośnik do eksperymentu) | `DECISIONS.md` | 6 z 8 |
+| Log eksperymentów: CSV lub MLflow, wszystkie uruchomienia, także nieudane | `experiments/runs.csv` | w toku |
 | Analiza błędów: 10 najgorszych przykładów z testu z własnym komentarzem | `reports/` | do zrobienia |
 | `AI_USAGE.md`: narzędzia, zakres, min. jeden przykład pomyłki AI i sposób wykrycia | `AI_USAGE.md` | w toku |
 

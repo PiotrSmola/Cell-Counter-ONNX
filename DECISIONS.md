@@ -33,3 +33,20 @@
 - **Rozważone alternatywy:** tylko średnia z train; model bez pretrenowania; klasyczne liczenie obiektów po progowaniu.
 - **Uzasadnienie:** średnia jasność koreluje z liczbą komórek na poziomie 0,999, więc sama średnia z train (MAE na val ok. 25,8) byłaby zbyt łatwym punktem odniesienia. Baseline liniowy ma na val MAE ok. 1,01 i RMSE ok. 1,36 i to jego sieć powinna pobić. Liczenie obiektów po progowaniu odpada, bo psuje się z rozmyciem (MAE ok. 3 dla F1 i ok. 8 dla F23).
 - **Odnośnik:** `notebooks/01_eda.ipynb`, punkty 7 i 10.
+
+## 5. Wejście modelu: 384×512, kanał szarości powielony do trzech
+
+- **Data:** 2026-12-29
+- **Decyzja:** obraz skalowany do 384×512 (wysokość × szerokość), szarość powielona do 3 kanałów, normalizacja jak w ImageNet, liczba komórek dzielona przez 100.
+- **Rozważone alternatywy:** 192×256; kwadrat 224×224; zmiana pierwszej warstwy sieci na 1 kanał.
+- **Uzasadnienie:** przy tych samych ustawieniach 192×256 ma na val MAE 2,31, a 384×512 1,74. Proporcje 4:3 prawie nie zniekształcają obrazu 696×520, kwadrat by go ścisnął. Powielenie kanału pozwala użyć pretrenowanych wag bez zmian.
+- **Odnośnik:** `src/preprocessing.py`; `experiments/runs.csv`, uruchomienia `finetune_mse` i `finetune_192x256`.
+
+## 6. Strategia: fine-tuning całej sieci
+
+- **Data:** 2026-12-29
+- **Decyzja:** fine-tuning wszystkich warstw ResNet18.
+- **Rozważone alternatywy:** zamrożony backbone i uczenie tylko warstwy końcowej.
+- **Uzasadnienie:** najlepszy zamrożony wariant ma na val MAE 2,14, a najlepszy fine-tuning 0,81. Zamrożony przegrywa też z regresją na jasności (1,01).
+- **Otwarte:** funkcja straty i augmentacja jasności. `finetune_lr1e-3` ma najniższe MAE, ale po przyciemnieniu obrazów o 30% myli się o 6,2 komórki. `finetune_l1` ma MAE 0,88 i po takiej samej zmianie 2,8, a `finetune_brightness` odpowiednio 1,54 i 1,7.
+- **Odnośnik:** `experiments/runs.csv`, `experiments/brightness_check.csv`, `reports/figures/training_curves.png`.

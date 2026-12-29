@@ -30,10 +30,23 @@ Analiza danych: `notebooks/01_eda.ipynb` (uruchamiać po pobraniu danych i utwor
 PyTorch (potrzebny tylko do treningu) instaluje się osobno według instrukcji z https://pytorch.org,
 w wariancie pasującym do sprzętu: CUDA 12.8 lub nowsza dla kart RTX 50xx, zwykła paczka dla CPU i Apple M.
 
+## Trening
+
+```bash
+python src/baseline.py --split val
+python src/train.py --name frozen_lr1e-2 --strategy frozen --lr 1e-2
+python src/train.py --name finetune_lr1e-3 --strategy finetune --lr 1e-3
+```
+
+Urządzenie wybiera się samo (CUDA, Apple M albo CPU). Wagi trafiają do `runs/<name>/best.pt`, wyniki wszystkich
+uruchomień do `experiments/runs.csv`.
+
 ## Struktura
 
 ```
 src/data/         pobieranie danych i podział
+src/              preprocessing, dataset, model, trening
+experiments/      log uruchomień i historia epok
 notebooks/        EDA i eksperymenty
 models/           wagi modeli (PyTorch, ONNX)
 reports/          raporty, prezentacje
