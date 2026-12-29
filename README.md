@@ -25,24 +25,31 @@ python src/data/download.py   # pobiera i rozpakowuje dane do data/raw/
 python src/data/split.py      # tworzy podział train/val/test w data/splits.csv
 ```
 
+Analiza danych: `notebooks/01_eda.ipynb` (uruchamiać po pobraniu danych i utworzeniu podziału).
+
 PyTorch (potrzebny tylko do treningu) instaluje się osobno według instrukcji z https://pytorch.org,
-w wariancie pasującym do sprzętu: CUDA 12.8 dla kart RTX 50xx, zwykła paczka dla CPU i Apple M.
+w wariancie pasującym do sprzętu: CUDA 12.8 lub nowsza dla kart RTX 50xx, zwykła paczka dla CPU i Apple M.
 
 ## Struktura
 
 ```
-src/data/     pobieranie danych i podział
-notebooks/    EDA i eksperymenty
-models/       wagi modeli (PyTorch, ONNX)
-reports/      raport, prezentacje
-tests/        testy pytest
+src/data/         pobieranie danych i podział
+notebooks/        EDA i eksperymenty
+models/           wagi modeli (PyTorch, ONNX)
+reports/          raporty, prezentacje
+reports/figures/  wykresy generowane przez notebooki i skrypty
+tests/            testy pytest
+docs/             lista kontrolna wymagań
 ```
+
+Dokumenty projektu: [PLAN.md](PLAN.md) (plan i terminy), [DECISIONS.md](DECISIONS.md) (dziennik decyzji),
+[AI_USAGE.md](AI_USAGE.md) (użycie narzędzi AI), [docs/WYMAGANIA.md](docs/WYMAGANIA.md) (wymagania prowadzącego).
 
 ## Status
 
 - [x] Wybór zbioru i deklaracja
 - [x] Pobieranie danych i podział ze stałym ziarnem
-- [ ] EDA
+- [x] EDA
 - [ ] Baseline i transfer learning (Checkpoint 1, 07.01.2027)
 - [ ] ONNX, INT8, benchmark (Checkpoint 2, 14.01.2027)
 - [ ] API, Docker, testy (21.01.2027)
