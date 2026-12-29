@@ -1,0 +1,3 @@
+baseline,mae,rmse
+mean_of_train,25.833,29.773
+linear_on_brightness,1.012,1.365

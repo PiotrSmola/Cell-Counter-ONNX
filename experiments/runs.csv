@@ -1,0 +1,12 @@
+date,name,strategy,epochs,lr,batch_size,loss,height,width,brightness,seed,workers,device,status,seconds,best_epoch,val_mae,val_rmse
+2026-12-29 13:02,smoke,finetune,2,0.0001,32,mse,384,512,0.0,42,6,cuda,ok,63,2,3.828,4.863
+2026-12-29 13:04,finetune_mse,finetune,20,0.0001,32,mse,384,512,0.0,42,4,cuda,interrupted,,6,2.431,3.174
+2026-12-29 13:04,frozen_lr1e-3,frozen,20,0.001,32,mse,384,512,0.0,42,4,cuda,interrupted,,16,2.964,3.859
+2026-12-29 16:38,frozen_lr1e-3,frozen,20,0.001,32,mse,384,512,0.0,42,4,cuda,ok,288,19,2.945,3.832
+2026-12-29 16:42,finetune_mse,finetune,20,0.0001,32,mse,384,512,0.0,42,4,cuda,ok,522,17,1.739,2.295
+2026-12-29 16:42,frozen_lr1e-2,frozen,20,0.01,32,mse,384,512,0.0,42,4,cuda,ok,270,18,2.137,2.812
+2026-12-29 16:45,finetune_192x256,finetune,20,0.0001,32,mse,192,256,0.0,42,4,cuda,ok,147,17,2.306,3.107
+2026-12-29 16:50,finetune_l1,finetune,20,0.0001,32,l1,384,512,0.0,42,4,cuda,ok,513,20,0.876,1.228
+2026-12-29 16:54,finetune_lr1e-3,finetune,20,0.001,32,mse,384,512,0.0,42,4,cuda,ok,520,15,0.809,1.061
+2026-12-29 16:59,finetune_brightness,finetune,20,0.0001,32,mse,384,512,0.3,42,4,cuda,ok,535,17,1.536,2.051
+2026-12-29 17:02,finetune_lr3e-4,finetune,20,0.0003,32,mse,384,512,0.0,42,4,cuda,ok,475,16,1.29,1.774

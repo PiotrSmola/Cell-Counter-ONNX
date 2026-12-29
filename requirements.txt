@@ -1,3 +1,6 @@
 numpy
 pillow
 matplotlib
+pandas
+scipy
+ipykernel
